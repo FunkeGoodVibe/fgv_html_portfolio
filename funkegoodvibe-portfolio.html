@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FunkeGoodVibe — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0d;
+    --page: #f5f2eb;
+    --muted: #7a7569;
+    --accent: #c9501a;
+    --accent-pale: #f5e8e0;
+    --teal: #1d6b5c;
+    --teal-pale: #dff0eb;
+    --border: rgba(14,14,13,0.12);
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: var(--page);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+
+  .hero-left {
+    padding: 6rem 4rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block; width: 2rem; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--muted);
+    margin: 1.8rem 0 2.5rem;
+    max-width: 440px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: var(--ink);
+    color: var(--page);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--ink);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--border);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .hero-right-inner {
+    height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 4rem;
+  }
+
+  .hero-stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: rgba(255,255,255,0.08);
+    margin-bottom: 2rem;
+  }
+
+  .hero-stat {
+    background: var(--ink);
+    padding: 2rem;
+  }
+
+  .hero-stat-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 3rem;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.4rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .hero-location {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.76rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.06em;
+  }
+
+  .hero-bg-text {
+    position: absolute; top: 0; left: 0; right: 0;
+    font-family: 'Instrument Serif', serif;
+    font-size: 20rem;
+    line-height: 0.8;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+    overflow: hidden;
+    white-space: nowrap;
+    letter-spacing: -0.05em;
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 6rem 4rem; }
+
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--card);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    padding: 6rem 4rem;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-text p strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .about-links {
+    display: flex; flex-direction: column; gap: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  .about-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.15s, border-color 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .about-link:hover {
+    background: var(--page);
+    border-color: var(--ink);
+  }
+
+  .about-link-arrow {
+    font-size: 1rem;
+    color: var(--accent);
+  }
+
+  .about-side { }
+
+  .about-side-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .skills-list {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .skill-tag {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    background: var(--page);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+  }
+
+  .skill-tag.highlight {
+    background: var(--accent-pale);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--page); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex; flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s;
+  }
+
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(14,14,13,0.2);
+    box-shadow: 0 8px 32px rgba(14,14,13,0.06);
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+  }
+
+  .project-lang {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .project-lang::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .project-card.python .project-lang { color: #3776ab; }
+  .project-card.python .project-lang::before { background: #3776ab; }
+  .project-card.java .project-lang { color: #b07219; }
+  .project-card.java .project-lang::before { background: #b07219; }
+  .project-card.jupyter .project-lang { color: #da5b0b; }
+  .project-card.jupyter .project-lang::before { background: #da5b0b; }
+  .project-card.css .project-lang { color: #563d7c; }
+  .project-card.css .project-lang::before { background: #563d7c; }
+
+  .project-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    margin-bottom: 0.7rem;
+    color: var(--ink);
+  }
+
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .project-meta {
+    display: flex; align-items: center; gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .project-stars {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 0.3rem;
+  }
+
+  .star-icon { color: #e6a817; }
+
+  .project-arrow {
+    margin-left: auto;
+    font-size: 1.1rem;
+    color: var(--muted);
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  .project-card:hover .project-arrow {
+    transform: translate(3px, -3px);
+    color: var(--accent);
+  }
+
+  /* ─── BLOG ─── */
+  #blog {
+    background: var(--ink);
+    padding: 6rem 4rem;
+  }
+
+  #blog .section-title { color: #fff; }
+  #blog .section-num { color: var(--accent); }
+  #blog .section-rule { background: rgba(255,255,255,0.1); }
+
+  .blog-lead {
+    max-width: 560px;
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+
+  .blog-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 1rem 2.5rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .blog-cta:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.4);
+  }
+
+  .blog-topics {
+    margin-top: 3rem;
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+  }
+
+  .blog-topic {
+    padding: 0.4rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--page);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .contact-heading {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-heading em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .contact-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 400px;
+  }
+
+  .contact-links {
+    display: flex; flex-direction: column; gap: 1px;
+    background: var(--border);
+  }
+
+  .contact-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 1.5rem;
+    background: var(--card);
+    text-decoration: none;
+    color: var(--ink);
+    transition: background 0.15s;
+  }
+
+  .contact-link:hover { background: var(--page); }
+
+  .contact-link-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+  }
+
+  .contact-link-value {
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-top: 0.15rem;
+    color: var(--ink);
+  }
+
+  .contact-link-arrow {
+    color: var(--accent);
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+  }
+
+  .contact-link:hover .contact-link-arrow { transform: translate(3px,-3px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    padding: 2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-copy span { color: var(--accent); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag    { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
+  .hero-name   { animation: fadeUp 0.6s ease both; animation-delay: 0.2s; }
+  .hero-sub    { animation: fadeUp 0.6s ease both; animation-delay: 0.35s; }
+  .hero-actions{ animation: fadeUp 0.6s ease both; animation-delay: 0.45s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 360px; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+
+    section, #about, #contact { padding: 4rem 1.5rem; }
+    #about, #contact { grid-template-columns: 1fr; gap: 3rem; }
+    #blog { padding: 4rem 1.5rem; }
+
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">FGV — Portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Software Developer · London, UK</div>
+    <h1 class="hero-name">
+      Funke<br><em>GoodVibe</em>
+    </h1>
+    <p class="hero-sub">
+      Building innovative solutions at the intersection of technology and social impact.
+      Passionate about data engineering, NLP, and writing software that matters.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="https://github.com/FunkeGoodVibe" target="_blank" class="btn-ghost">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-text">code</div>
+    <div class="hero-right-inner">
+      <div class="hero-stat-grid">
+        <div class="hero-stat">
+          <div class="hero-stat-num">6+</div>
+          <div class="hero-stat-label">Projects</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">121</div>
+          <div class="hero-stat-label">Stars earned</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">26</div>
+          <div class="hero-stat-label">Followers</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">3+</div>
+          <div class="hero-stat-label">Languages</div>
+        </div>
+      </div>
+      <div class="hero-location">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 14 8 14s8-8.75 8-14a8 8 0 0 0-8-8z"/></svg>
+        United Kingdom · GMT+0
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text">
+    <div class="section-header" style="margin-bottom:2rem;">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About me</h2>
+    </div>
+    <p>I'm <strong>FunkeGoodVibe</strong> — a software developer based in the United Kingdom with a passion for creating tools that sit at the crossroads of <strong>technology and social impact</strong>.</p>
+    <p>My work spans data engineering, natural language processing, web scraping, and GUI development. I enjoy hackathons, puzzle games, and finding elegant solutions to complex problems.</p>
+    <p>When I'm not coding, I write about technology, culture, and ideas on my <strong>Substack</strong> — a space to think out loud and connect with curious minds.</p>
+
+    <div class="about-links">
+      <a href="https://github.com/FunkeGoodVibe" target="_blank" class="about-link">
+        <span>GitHub — FunkeGoodVibe</span>
+        <span class="about-link-arrow">↗</span>
+      </a>
+      <a href="https://funkegoodvibe.substack.com" target="_blank" class="about-link">
+        <span>Substack — funky</span>
+        <span class="about-link-arrow">↗</span>
+      </a>
+      <a href="https://linkedin.com/in/funkesowole" target="_blank" class="about-link">
+        <span>LinkedIn — Connect</span>
+        <span class="about-link-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="about-side">
+    <div class="about-side-tag">Core skills</div>
+    <div class="skills-list">
+      <span class="skill-tag highlight">Python</span>
+      <span class="skill-tag highlight">Java</span>
+      <span class="skill-tag highlight">Data Engineering</span>
+      <span class="skill-tag highlight">NLP</span>
+      <span class="skill-tag">SQL</span>
+      <span class="skill-tag">Web Scraping</span>
+      <span class="skill-tag">PyQt5</span>
+      <span class="skill-tag">Jupyter</span>
+      <span class="skill-tag">GUI Development</span>
+      <span class="skill-tag">Graphic Design</span>
+      <span class="skill-tag">Canva</span>
+    </div>
+
+    <div class="about-side-tag">Currently exploring</div>
+    <div class="skills-list">
+      <span class="skill-tag">Machine Learning</span>
+      <span class="skill-tag">Climate Tech</span>
+      <span class="skill-tag">Open Source</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Featured projects</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <a href="https://github.com/FunkeGoodVibe" target="_blank" class="project-card java featured">
+      <div class="project-lang">Java</div>
+      <div class="project-name">Pattern Matching Calendar</div>
+      <p class="project-desc">Creates a new appointment in a user's diary from a plain text sentence — applying natural language processing techniques to interpret human-readable scheduling intent and map it into structured calendar data.</p>
+      <div class="project-meta">
+        <span class="project-stars"><span class="star-icon">★</span> 15</span>
+        <span class="project-arrow">↗</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/FunkeGoodVibe" target="_blank" class="project-card jupyter">
+      <div class="project-lang">Jupyter Notebook</div>
+      <div class="project-name">Banks4Climate</div>
+      <p class="project-desc">Hackathon project exploring how banks can drive climate change through data-driven insights and financial product innovation.</p>
+      <div class="project-meta">
+        <span class="project-stars"><span class="star-icon">★</span> 23</span>
+        <span class="project-arrow">↗</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/FunkeGoodVibe" target="_blank" class="project-card java">
+      <div class="project-lang">Java</div>
+      <div class="project-name">Fox Goose Bean Logic Game</div>
+      <p class="project-desc">Java GUI Swing implementation of the classic river-crossing puzzle — a collaborative project bringing the old logic challenge to life with a clean interface.</p>
+      <div class="project-meta">
+        <span class="project-stars"><span class="star-icon">★</span> 6</span>
+        <span class="project-arrow">↗</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/FunkeGoodVibe" target="_blank" class="project-card python">
+      <div class="project-lang">Python</div>
+      <div class="project-name">LeetCode Activities</div>
+      <p class="project-desc">A curated collection of LeetCode problem solutions and coding practice exercises — documenting the journey of algorithmic thinking and problem-solving growth.</p>
+      <div class="project-meta">
+        <span class="project-stars"><span class="star-icon">★</span> 12</span>
+        <span class="project-arrow">↗</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/FunkeGoodVibe" target="_blank" class="project-card python">
+      <div class="project-lang">Python</div>
+      <div class="project-name">Canvas Scraping</div>
+      <p class="project-desc">Web scraping tool targeting the Canvas learning hub to extract and analyse student data — exploring the intersection of education technology and data engineering.</p>
+      <div class="project-meta">
+        <span class="project-stars"><span class="star-icon">★</span> 4</span>
+        <span class="project-arrow">↗</span>
+      </div>
+    </a>
+
+    <a href="https://funkegoodvibe.github.io" target="_blank" class="project-card css">
+      <div class="project-lang">CSS</div>
+      <div class="project-name">Portfolio Website</div>
+      <p class="project-desc">Personal portfolio website built to showcase projects and skills — a hands-on exploration of modern web development and UI design principles.</p>
+      <div class="project-meta">
+        <span class="project-stars"><span class="star-icon">★</span> 8</span>
+        <span class="project-arrow">↗</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Writing & ideas</h2>
+    <div class="section-rule" style="background:rgba(255,255,255,0.08);"></div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center;">
+    <div>
+      <p class="blog-lead">
+        I write on <strong style="color:#fff;">Substack</strong> — exploring technology, culture, and the ideas that move me. A space to think out loud, share learnings, and connect with curious readers across the world.
+      </p>
+      <a href="https://funkegoodvibe.substack.com" target="_blank" class="blog-cta">
+        Read the blog ↗
+      </a>
+      <div class="blog-topics">
+        <span class="blog-topic">tech</span>
+        <span class="blog-topic">software</span>
+        <span class="blog-topic">culture</span>
+        <span class="blog-topic">data</span>
+        <span class="blog-topic">learning</span>
+        <span class="blog-topic">building</span>
+      </div>
+    </div>
+
+    <div>
+      <div style="border:1px solid rgba(255,255,255,0.08); padding:2.5rem;">
+        <div style="font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.1em; color:rgba(255,255,255,0.3); text-transform:uppercase; margin-bottom:1.5rem;">Latest from Substack</div>
+        <div style="font-family:'Instrument Serif',serif; font-size:1.6rem; color:#fff; line-height:1.2; margin-bottom:1rem; font-style:italic;">Hello everyone — welcome to this awesome Substack page!</div>
+        <p style="font-size:0.85rem; color:rgba(255,255,255,0.4); line-height:1.7; margin-bottom:1.8rem;">Exploring ideas at the intersection of tech and real life. Launched 2 years ago and still going strong.</p>
+        <a href="https://funkegoodvibe.substack.com" target="_blank" style="font-family:'DM Mono',monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--accent); text-transform:uppercase; text-decoration:none;">Subscribe →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <h2 class="contact-heading">Let's build<br>something <em>together.</em></h2>
+    <p class="contact-sub">Interested in collaborating, have a project in mind, or just want to say hello? I'd love to hear from you.</p>
+  </div>
+
+  <div>
+    <div class="section-header" style="margin-bottom:1.5rem;">
+      <span class="section-num">04</span>
+      <h3 style="font-family:'Instrument Serif',serif; font-style:italic; font-size:1.2rem; color:var(--muted);">Get in touch</h3>
+    </div>
+    <div class="contact-links">
+      <a href="https://github.com/FunkeGoodVibe" target="_blank" class="contact-link">
+        <div>
+          <div class="contact-link-label">GitHub</div>
+          <div class="contact-link-value">github.com/FunkeGoodVibe</div>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="https://funkegoodvibe.substack.com" target="_blank" class="contact-link">
+        <div>
+          <div class="contact-link-label">Substack</div>
+          <div class="contact-link-value">funkegoodvibe.substack.com</div>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="https://linkedin.com/in/funkesowole" target="_blank" class="contact-link">
+        <div>
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-value">linkedin.com/in/funkesowole</div>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="mailto:contact@funkegoodvibe.dev" class="contact-link">
+        <div>
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-value">contact@funkegoodvibe.dev</div>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 <span>FunkeGoodVibe</span> — All rights reserved.</div>
+  <div class="footer-copy">Built with care · London, UK</div>
+</footer>
+
+</body>
+</html>
